@@ -534,6 +534,36 @@
       "reason": "decompress/src/main.rt reads the block file and writes the output file that its command line names, and reuse/src/main.rt (tests and timing) reads files that its command line names. Not in the library. Disclosed in catalog caveats."
     },
     {
+      "module": "rattle_lz4_block",
+      "version": "0.1.6",
+      "finding": "build-local-path:MODULE.bazel",
+      "reason": "The root build uses a local Rattle checkout in vendor/rattle. Bazel ignores this override when rattle_lz4_block is a dependency."
+    },
+    {
+      "module": "rattle_lz4_block",
+      "version": "0.1.6",
+      "finding": "cap-dialect",
+      "reason": "The decompress and reuse programs, ci/src/lib.rt tests and benchmark/strict_perf/driver.rt use the Rust dialect. The decoder in src/lib.rt uses plain Rattle."
+    },
+    {
+      "module": "rattle_lz4_block",
+      "version": "0.1.6",
+      "finding": "cap-env",
+      "reason": "decompress/src/main.rt, reuse/src/main.rt and benchmark/strict_perf/driver.rt read command-line arguments with std::env::args. The library takes its input as a byte slice."
+    },
+    {
+      "module": "rattle_lz4_block",
+      "version": "0.1.6",
+      "finding": "cap-fs",
+      "reason": "decompress reads a block and writes the decoded file. reuse and benchmark/strict_perf/driver.rt read input and reference files. The library has no file access."
+    },
+    {
+      "module": "rattle_lz4_block",
+      "version": "0.1.6",
+      "finding": "cap-io",
+      "reason": "benchmark/strict_perf/driver.rt reads timing commands from stdin and flushes results to stdout between runs. The decoder target does not use this driver."
+    },
+    {
       "module": "rattle_sha2",
       "version": "0.0.0-20261221",
       "finding": "provenance-differs:MODULE.bazel",
